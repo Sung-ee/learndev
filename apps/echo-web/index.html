@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>k8s-lab echo-web</title>
+    <style>
+      body { font-family: sans-serif; margin: 40px; }
+      code { background: #f3f3f3; padding: 2px 6px; border-radius: 6px; }
+      .card { border: 1px solid #ddd; padding: 16px; border-radius: 12px; max-width: 680px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>echo-web</h1>
+      <p>쿠버네티스 연습용 프런트 페이지입니다.</p>
+      <p>연결할 API 주소: <code id="api"></code></p>
+      <p>Pod 내부 DNS 예시: <code>http://hello-api.k8s-lab.svc.cluster.local:8080</code></p>
+    </div>
+
+    <script>
+      const api = window.__API_BASE_URL__ || 'http://hello-api:8080';
+      document.getElementById('api').textContent = api;
+    </script>
+  </body>
+</html>

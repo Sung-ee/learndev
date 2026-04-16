@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: api-smoke-test
+  namespace: k8s-lab
+spec:
+  ttlSecondsAfterFinished: 300
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: curl
+          image: INTERNAL_REGISTRY/curl:8.8.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -e
+              echo "Calling hello-api..."
+              curl -sS http://hello-api:8080/healthz
+              echo
+              echo "Done"
