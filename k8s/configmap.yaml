@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hello-api-config
+  namespace: k8s-lab
+data:
+  APP_MODE: "practice"
+  FEATURE_FLAG: "on"
+  APP_VERSION: "0.1.0"

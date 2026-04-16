@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: k8s-lab
+  namespace: argocd
+spec:
+  description: Kubernetes learning project
+  sourceRepos:
+    - '*'
+  destinations:
+    - namespace: k8s-lab
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'

@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: k8s-lab-prod
+  namespace: argocd
+spec:
+  project: k8s-lab
+  source:
+    repoURL: https://git.intra.example/devops/learndev.git
+    targetRevision: main
+    path: k8s/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: k8s-lab
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
